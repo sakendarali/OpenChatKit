@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Conversation } from '@/types';
 import { groupConversationsByDate } from '@/lib/utils';
 import {
@@ -94,14 +95,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
       >
         {/* Top Header: Logo & Mobile Close */}
         <div className="flex h-14 items-center justify-between border-b border-zinc-800/80 px-4">
-          <div className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5 hover:opacity-90 transition">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md">
               <Sparkles className="h-4 w-4" />
             </div>
             <span className="font-bold tracking-tight text-white text-base">
               OpenChatKit
             </span>
-          </div>
+          </Link>
 
           <button
             onClick={onToggle}
