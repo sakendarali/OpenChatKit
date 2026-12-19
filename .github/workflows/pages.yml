@@ -1,0 +1,56 @@
+name: Deploy GitHub Pages Redirect
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate redirect page
+        run: |
+          mkdir -p _site
+          cat <<'EOF' > _site/index.html
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>Redirecting to OpenChatKit...</title>
+            <meta http-equiv="refresh" content="0; url=https://openchatkitai.vercel.app/">
+            <link rel="canonical" href="https://openchatkitai.vercel.app/">
+            <script>
+              window.location.replace("https://openchatkitai.vercel.app/");
+            </script>
+          </head>
+          <body style="font-family: system-ui, sans-serif; background: #09090b; color: #e4e4e7; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0;">
+            <p>Redirecting to <a href="https://openchatkitai.vercel.app/" style="color: #60a5fa;">https://openchatkitai.vercel.app/</a>...</p>
+          </body>
+          </html>
+          EOF
+          cp _site/index.html _site/404.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
