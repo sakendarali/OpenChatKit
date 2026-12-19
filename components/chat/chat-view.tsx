@@ -16,8 +16,6 @@ import {
   Trash2,
   FileText,
   FileCode,
-  Sparkles,
-  Sliders,
 } from 'lucide-react';
 
 interface ChatViewProps {
@@ -375,26 +373,6 @@ export const ChatView: React.FC<ChatViewProps> = ({
               )}
             </div>
           )}
-
-          {onOpenSettings && (
-            <button
-              onClick={onOpenSettings}
-              className="flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition"
-              title="Open Settings"
-            >
-              <Sliders className="h-3.5 w-3.5 text-zinc-400" />
-              <span className="hidden sm:inline">Settings</span>
-            </button>
-          )}
-
-          <button
-            onClick={onNewChat}
-            className="flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition"
-            title="Start New Chat"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-blue-400" />
-            <span className="hidden sm:inline">New Chat</span>
-          </button>
         </div>
       </header>
 
