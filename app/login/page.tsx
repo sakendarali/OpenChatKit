@@ -68,8 +68,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-950 p-4 text-zinc-100 selection:bg-blue-600/30">
-      <div className="w-full max-w-md space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center overflow-x-hidden bg-zinc-950 p-3 sm:p-4 text-zinc-100 selection:bg-blue-600/30">
+      <div className="w-full max-w-md space-y-5 sm:space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
         {/* Back link */}
         <div>
           <Link

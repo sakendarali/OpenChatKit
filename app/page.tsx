@@ -74,12 +74,12 @@ export default function HomeLandingPage() {
     <div className="min-h-screen overflow-x-hidden bg-zinc-950 text-zinc-100 selection:bg-blue-600/30">
       {/* Navbar */}
       <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-900/30">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-900/30">
               <Sparkles className="h-4 w-4" />
             </div>
-            <span className="text-lg font-bold tracking-tight text-white">OpenChatKit</span>
+            <span className="truncate text-base sm:text-lg font-bold tracking-tight text-white">OpenChatKit</span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
@@ -103,19 +103,20 @@ export default function HomeLandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <Link
               href="/login"
-              className="rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
+              className="whitespace-nowrap rounded-lg border border-zinc-800 bg-zinc-900/80 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
             >
               Sign In
             </Link>
             <Link
               href="/chat"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-900/25 transition hover:from-blue-500 hover:to-indigo-500"
+              className="inline-flex whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs font-semibold text-white shadow-lg shadow-blue-900/25 transition hover:from-blue-500 hover:to-indigo-500"
             >
-              <span>Launch Chat</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span className="sm:hidden">Chat</span>
+              <span className="hidden sm:inline">Launch Chat</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </Link>
           </div>
         </div>
