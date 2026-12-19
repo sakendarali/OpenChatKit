@@ -114,6 +114,7 @@ export class GeminiAdapter implements AIProviderAdapter {
 
     let response: Response | null = null;
     let lastError = '';
+    let lastStatus = 0;
 
     for (const url of candidateUrls) {
       try {
@@ -129,6 +130,7 @@ export class GeminiAdapter implements AIProviderAdapter {
           break;
         } else {
           const errData = await res.json().catch(() => ({}));
+          lastStatus = res.status;
           lastError = errData.error?.message || `Status ${res.status}`;
           // If not a 404, don't try other versions
           if (res.status !== 404) {
@@ -140,16 +142,17 @@ export class GeminiAdapter implements AIProviderAdapter {
       }
     }
 
-    // If initial model returned 404, query ListModels dynamically and find a valid alternative model
-    if (!response || !response.ok) {
+    // Only attempt dynamic ListModels fallback if the model itself returned 404
+    if ((!response || !response.ok) && lastStatus === 404) {
       const availableModels = await this.getAvailableModels(apiKey);
       console.log('[GeminiAdapter] Available models for fallback:', availableModels);
 
       if (availableModels.length > 0) {
         // Exclude the failed model
         const validAlternatives = availableModels.filter((m) => m !== cleanModel);
-        
+
         const matchedModel =
+          validAlternatives.find((m) => m === 'gemini-4-hydrogen') ||
           validAlternatives.find((m) => m === 'gemini-3.8-flash') ||
           validAlternatives.find((m) => m === 'gemini-flash-latest') ||
           validAlternatives.find((m) => m === 'gemini-3.7-flash') ||
@@ -180,6 +183,7 @@ export class GeminiAdapter implements AIProviderAdapter {
                 break;
               } else {
                 const errData = await res.json().catch(() => ({}));
+                lastError = errData.error?.message || lastError;
                 console.warn(`[GeminiAdapter] Fallback to ${fallbackUrl} failed:`, errData);
               }
             } catch (err) {
@@ -188,7 +192,7 @@ export class GeminiAdapter implements AIProviderAdapter {
           }
         }
 
-        if (!response || !response.ok) {
+        if ((!response || !response.ok) && !lastError) {
           lastError = `Model "${cleanModel}" is not supported by your API key. Available models: ${availableModels.join(', ')}`;
         }
       }
