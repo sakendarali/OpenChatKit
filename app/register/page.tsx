@@ -45,7 +45,7 @@ export default function RegisterPage() {
       if (signinRes?.error) {
         router.push('/login');
       } else {
-        router.push('/');
+        router.push('/chat');
         router.refresh();
       }
     } catch {
