@@ -354,7 +354,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-zinc-950 font-sans antialiased">
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-zinc-950 font-sans antialiased">
       <Sidebar
         conversations={conversations}
         activeConversationId={activeConversationId}

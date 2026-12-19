@@ -200,10 +200,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="relative flex h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-zinc-700/80 bg-zinc-950 text-zinc-100 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-2 sm:p-4 backdrop-blur-sm">
+      <div className="relative flex h-[92dvh] sm:h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-zinc-700/80 bg-zinc-950 text-zinc-100 shadow-2xl">
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-zinc-800 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-zinc-800 px-4 sm:px-6 py-3 sm:py-4">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Sliders className="h-5 w-5 text-blue-400" />
             Settings
@@ -216,13 +216,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </button>
         </div>
 
-        {/* Modal Content with Left Tabs */}
-        <div className="flex flex-1 overflow-hidden">
-          {/* Sidebar Nav */}
-          <div className="w-48 border-r border-zinc-800 p-3 space-y-1 bg-zinc-900/30">
+        {/* Modal Content with Responsive Tabs */}
+        <div className="flex flex-1 flex-col sm:flex-row overflow-hidden">
+          {/* Sidebar / Mobile Top Nav */}
+          <div className="flex sm:flex-col w-full sm:w-48 shrink-0 overflow-x-auto sm:overflow-x-visible border-b sm:border-b-0 sm:border-r border-zinc-800 p-2 sm:p-3 gap-1 sm:space-y-1 sm:gap-0 bg-zinc-900/30">
             <button
               onClick={() => setActiveTab('general')}
-              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
+              className={`flex shrink-0 sm:w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition ${
                 activeTab === 'general' ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
               }`}
             >
@@ -231,7 +231,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('providers')}
-              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
+              className={`flex shrink-0 sm:w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition ${
                 activeTab === 'providers' ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
               }`}
             >
@@ -240,7 +240,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('appearance')}
-              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
+              className={`flex shrink-0 sm:w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition ${
                 activeTab === 'appearance' ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
               }`}
             >
@@ -249,7 +249,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('privacy')}
-              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
+              className={`flex shrink-0 sm:w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition ${
                 activeTab === 'privacy' ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
               }`}
             >
@@ -258,7 +258,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('account')}
-              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
+              className={`flex shrink-0 sm:w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition ${
                 activeTab === 'account' ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
               }`}
             >
@@ -268,7 +268,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* Tab Body */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 space-y-6">
             {/* GENERAL TAB */}
             {activeTab === 'general' && (
               <div className="space-y-6">
@@ -278,7 +278,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     Select your preferred provider and model for newly initialized conversations.
                   </p>
 
-                  <div className="mt-4 grid grid-cols-2 gap-4">
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-xs font-medium text-zinc-300">Default Provider</label>
                       <select
@@ -440,7 +440,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
                         <p className="text-xs text-zinc-400 mb-3">{p.description}</p>
 
-                        <div className="flex gap-2">
+                        <div className="flex flex-col sm:flex-row gap-2">
                           <Input
                             type="password"
                             placeholder={isConfigured ? '•••••••••••••••• (Key Configured)' : p.keyPlaceholder}

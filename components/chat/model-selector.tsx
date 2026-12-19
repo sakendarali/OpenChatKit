@@ -105,16 +105,16 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
         type="button"
         disabled={disabled}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-zinc-900/90 px-3 py-1.5 text-xs font-medium text-zinc-100 shadow-sm transition hover:bg-zinc-800 disabled:opacity-50"
+        className="flex max-w-[calc(100vw-5rem)] sm:max-w-none items-center gap-2 rounded-xl border border-zinc-700/80 bg-zinc-900/90 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-zinc-100 shadow-sm transition hover:bg-zinc-800 disabled:opacity-50"
       >
-        <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="text-zinc-400 font-semibold">{currentProviderDef.name}:</span>
-        <span className="font-semibold text-white">{currentModelDef.name}</span>
-        <ChevronDown className={`h-3.5 w-3.5 text-zinc-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <span className="flex h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="hidden sm:inline text-zinc-400 font-semibold truncate">{currentProviderDef.name}:</span>
+        <span className="font-semibold text-white truncate">{currentModelDef.name}</span>
+        <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 mt-2 z-50 w-80 rounded-2xl border border-zinc-700 bg-zinc-950 p-2 shadow-2xl backdrop-blur-xl">
+        <div className="absolute left-0 mt-2 z-50 w-[min(20rem,calc(100vw-2rem))] sm:w-80 rounded-2xl border border-zinc-700 bg-zinc-950 p-2 shadow-2xl backdrop-blur-xl">
           <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5 border-b border-zinc-800/80 mb-1">
             <Cpu className="h-3.5 w-3.5 text-blue-400" />
             Select Model & Provider

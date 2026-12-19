@@ -71,7 +71,7 @@ export default function HomeLandingPage() {
   const providers = getAllProviders();
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-blue-600/30">
+    <div className="min-h-screen overflow-x-hidden bg-zinc-950 text-zinc-100 selection:bg-blue-600/30">
       {/* Navbar */}
       <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">

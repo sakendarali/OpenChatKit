@@ -320,10 +320,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
   };
 
   return (
-    <div className="flex h-screen flex-1 flex-col overflow-hidden bg-zinc-950 text-zinc-100">
+    <div className="flex h-[100dvh] flex-1 flex-col overflow-hidden bg-zinc-950 text-zinc-100">
       {/* Top Navbar */}
-      <header className="flex h-14 items-center justify-between border-b border-zinc-800/80 px-4 sm:px-6">
-        <div className="flex items-center gap-3">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-zinc-800/80 px-3 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             onClick={onToggleSidebar}
             className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition"
