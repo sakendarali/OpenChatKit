@@ -60,14 +60,27 @@ export default function HomePage() {
   };
 
   const fetchSettings = async () => {
+    let savedLocal: Partial<UserSettings> = {};
+    if (typeof window !== 'undefined') {
+      try {
+        const raw = localStorage.getItem('openchatkit_guest_settings');
+        if (raw) savedLocal = JSON.parse(raw);
+      } catch {}
+    }
+
     try {
       const res = await fetch('/api/settings');
       if (res.ok) {
         const data = await res.json();
-        setUserSettings(data);
+        setUserSettings({ ...data, ...savedLocal });
+        return;
       }
     } catch (err) {
       console.error('Failed to load settings:', err);
+    }
+
+    if (Object.keys(savedLocal).length > 0) {
+      setUserSettings((prev) => ({ ...prev, ...savedLocal }));
     }
   };
 
@@ -271,7 +284,15 @@ export default function HomePage() {
   };
 
   const handleUpdateSettings = async (newSettings: Partial<UserSettings>) => {
-    setUserSettings((prev) => ({ ...prev, ...newSettings }));
+    setUserSettings((prev) => {
+      const merged = { ...prev, ...newSettings };
+      if (isLocalMode && typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('openchatkit_guest_settings', JSON.stringify(merged));
+        } catch {}
+      }
+      return merged;
+    });
 
     if (activeConversationId && (newSettings.defaultProvider || newSettings.defaultModel)) {
       const convUpdates: Partial<Conversation> = {

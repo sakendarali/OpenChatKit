@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ProviderId } from '@/types';
-import { PROVIDERS, getAllProviders } from '@/lib/ai/registry';
+import { PROVIDERS, getAllProviders, getDefaultModel } from '@/lib/ai/registry';
 import { getGuestApiKey } from '@/lib/storage/local-chat';
 import { ChevronDown, Cpu, Layers } from 'lucide-react';
 
@@ -70,10 +70,24 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
       ? allProviders.filter((p) => configuredIds.includes(p.id))
       : allProviders;
 
-  const currentProviderDef = PROVIDERS[selectedProvider] || providers[0] || PROVIDERS.openai;
+  // Auto-switch active selection if the current provider isn't configured after refresh
+  useEffect(() => {
+    if (configuredIds.length > 0 && !configuredIds.includes(selectedProvider)) {
+      const targetProvider = configuredIds[0];
+      const defaultModel = getDefaultModel(targetProvider);
+      onSelect(targetProvider, defaultModel.id);
+    }
+  }, [configuredIds, selectedProvider, onSelect]);
+
+  const effectiveProvider =
+    configuredIds.length > 0 && !configuredIds.includes(selectedProvider)
+      ? configuredIds[0]
+      : selectedProvider;
+
+  const currentProviderDef = PROVIDERS[effectiveProvider] || providers[0] || PROVIDERS.openai;
   const currentModelDef =
     currentProviderDef.models.find((m) => m.id === selectedModel) ||
-    currentProviderDef.models[0];
+    getDefaultModel(currentProviderDef.id);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
