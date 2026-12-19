@@ -235,14 +235,15 @@ export default function HomePage() {
       }
     }
 
+    // Always remove from local storage cache so deleted chats never reappear on refresh
+    deleteGuestConversation(id);
+
     if (!isLocalMode) {
       try {
         await fetch(`/api/conversations/${id}`, { method: 'DELETE' });
       } catch (err) {
         console.error('Failed to delete conversation on server:', err);
       }
-    } else {
-      deleteGuestConversation(id);
     }
   };
 

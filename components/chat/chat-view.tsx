@@ -141,17 +141,28 @@ export const ChatView: React.FC<ChatViewProps> = ({
           conversationId: conversation?.id,
           provider: selectedProvider,
           model: selectedModel,
-          messages: updatedMessages.map((m) => ({ role: m.role, content: m.content })),
+          messages: updatedMessages
+            .filter((m) => m.status !== 'error' && m.content.trim().length > 0)
+            .map((m) => ({ role: m.role, content: m.content })),
           systemPrompt: conversation?.systemPrompt || userSettings.systemPrompt,
-          temperature: userSettings.temperature,
-          maxTokens: userSettings.maxTokens,
+          temperature: Number.isFinite(Number(userSettings.temperature))
+            ? Number(userSettings.temperature)
+            : 0.7,
+          maxTokens: Number.isFinite(Number(userSettings.maxTokens))
+            ? Math.round(Number(userSettings.maxTokens))
+            : 2048,
         }),
         signal: controller.signal,
       });
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || `Request failed with status ${response.status}`);
+        const detailText = errorData.details
+          ? Object.values(errorData.details).flat().filter(Boolean).join('; ')
+          : '';
+        throw new Error(
+          detailText || errorData.error || `Request failed with status ${response.status}`
+        );
       }
 
       if (!response.body) {
@@ -289,7 +300,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
   };
 
   const handleDeleteMessage = (messageId: string) => {
-    setMessages((prev) => prev.filter((m) => m.id !== messageId));
+    const filtered = messages.filter((m) => m.id !== messageId);
+    setMessages(filtered);
+    if (conversation?.id) {
+      onUpdateConversation({ messages: filtered }, conversation.id);
+    }
   };
 
   const handleExportMarkdown = () => {
