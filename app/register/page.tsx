@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
-import { Sparkles, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
+import { Sparkles, Loader2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -125,16 +125,6 @@ export default function RegisterPage() {
               Sign in
             </Link>
           </p>
-
-          <div className="mt-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-300 transition"
-            >
-              <span>Continue as Guest</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </div>
         </div>
       </div>
     </div>
