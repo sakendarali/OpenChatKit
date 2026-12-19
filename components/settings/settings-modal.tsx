@@ -72,6 +72,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           };
         });
         setProviders(enriched);
+
+        // Auto-align General Default AI Provider & Model to a configured provider
+        const configured = enriched.filter((p: any) => p.hasKey);
+        if (configured.length > 0 && !configured.some((p: any) => p.id === settings.defaultProvider)) {
+          const targetProvider = configured[0].id as ProviderId;
+          const defaultModel = getDefaultModel(targetProvider);
+          setLocalSettings((prev) => ({
+            ...prev,
+            defaultProvider: targetProvider,
+            defaultModel: defaultModel.id,
+          }));
+          onUpdateSettings({
+            defaultProvider: targetProvider,
+            defaultModel: defaultModel.id,
+          });
+        }
       }
     } catch (err) {
       console.error('Failed to load providers:', err);
@@ -272,7 +288,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           setLocalSettings((prev) => ({
                             ...prev,
                             defaultProvider: prov,
-                            defaultModel: PROVIDERS[prov]?.models[0]?.id || 'gpt-4o-mini',
+                            defaultModel: PROVIDERS[prov]?.models[0]?.id || 'gpt-6.2-sol',
                           }));
                         }}
                         className="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
